@@ -1,0 +1,18 @@
+# Varësitë
+node_modules/
+
+# Build-i / instaluesi
+dist/
+*.exe
+*.blockmap
+
+# Deploy
+.vercel
+
+# Sistemi
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Backup-e lokale
+*.bak

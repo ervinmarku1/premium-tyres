@@ -1,0 +1,71 @@
+{
+  "name": "premium-tyres-center",
+  "version": "1.0.0",
+  "description": "Kategori, inventar dhe shitje për servis makinash",
+  "main": "electron-main.js",
+  "author": "Premium Tyres Center",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --publish never",
+    "test": "node test/run.js"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "electronVersion": "38.0.0",
+    "appId": "al.premiumtyrescenter.app",
+    "productName": "Premium Tyres Center",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "pos.css",
+      "app.js",
+      "fiscal.js",
+      "qrcode.js",
+      "icon.svg",
+      "sfondi.svg",
+      "sfondi-hyrja.svg",
+      "logo/*.svg",
+      "manifest.webmanifest",
+      "sw.js",
+      "electron-main.js",
+      "preload.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Premium Tyres Center",
+      "artifactName": "Premium-Tyres-Center-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ervinmarku1",
+        "repo": "premium-tyres",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}
